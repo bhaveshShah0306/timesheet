@@ -1,0 +1,85 @@
+<div class="day-view">
+  <div class="day-header">
+    <h2>{{ selectedDate | date : "EEEE, MMMM d, yyyy" }}</h2>
+    <div class="event-count">{{ events.length }} event(s)</div>
+  </div>
+
+  <div class="day-content">
+    <div class="timeline">
+      @for (slot of timeSlots; track slot.hour) {
+      <div class="time-row" [class.current-hour]="isCurrentHour(slot.hour)">
+        <div class="time-label">
+          <span class="hour">{{ slot.displayTime }}</span>
+        </div>
+        <div class="time-content">
+          <div class="hour-line"></div>
+          @if (slot.events.length > 0) {
+          <div class="events-container">
+            @for (event of slot.events; track event.id) {
+            <div
+              class="event-card"
+              [style.background-color]="event.colour || '#4CAF50'"
+              [style.height.px]="calculateEventHeight(event)"
+            >
+              <div class="event-card-header">
+                <span class="event-time">
+                  {{ event.startDateTime | date : "h:mm a" }} -
+                  {{ event.endDateTime | date : "h:mm a" }}
+                </span>
+                <span class="event-status" [ngClass]="'status-' + event.status">
+                  {{ event.status }}
+                </span>
+              </div>
+              <div class="event-card-body">
+                <h3>{{ event.title }}</h3>
+                <div class="event-details">
+                  <div class="detail-row">
+                    <span class="label">👤 User:</span>
+                    <span class="value">{{ event.user }}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="label">🏢 Customer:</span>
+                    <span class="value">{{ event.customer }}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="label">📋 Project:</span>
+                    <span class="value">{{ event.project }}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="label">📍 Warehouse:</span>
+                    <span class="value">{{ event.warehouse }}</span>
+                  </div>
+                  @if (event.vehicle) {
+                  <div class="detail-row">
+                    <span class="label">🚗 Vehicle:</span>
+                    <span class="value">{{ event.vehicle }}</span>
+                  </div>
+                  } @if (event.olaTarget) {
+                  <div class="detail-row">
+                    <span class="label">🎯 OLA:</span>
+                    <span class="value">{{ event.olaTarget }}</span>
+                  </div>
+                  } @if (event.slaTarget) {
+                  <div class="detail-row">
+                    <span class="label">⏱️ SLA:</span>
+                    <span class="value">{{ event.slaTarget }}</span>
+                  </div>
+                  }
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      }
+    </div>
+
+    @if (events.length === 0) {
+    <div class="empty-state">
+      <p>No events scheduled for this day.</p>
+    </div>
+    }
+  </div>
+</div>

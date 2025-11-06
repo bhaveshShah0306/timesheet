@@ -33,8 +33,6 @@
   border-radius: 8px;
   overflow: hidden;
 }
-
-::ng-deep .mat-mdc-tab-body-wrapper {
-  flex: 1;
-  padding: 16px;
+:host {
+  --mdc-tab-container-padding: 16px;
 }

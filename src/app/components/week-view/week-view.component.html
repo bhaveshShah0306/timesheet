@@ -1,0 +1,49 @@
+<div class="week-view">
+  <div class="week-header">
+    <h2>Week of {{ weekStart | date : "MMM d, yyyy" }}</h2>
+  </div>
+
+  <div class="week-grid-container">
+    <div class="week-grid">
+      <!-- Time column header (empty cell) -->
+      <div class="time-header"></div>
+
+      <!-- Day headers -->
+      @for (day of weekDays; track day.date.getTime()) {
+      <div class="day-header" [class.today]="isToday(day.date)">
+        <div class="day-name">{{ day.dayName }}</div>
+        <div class="day-date">{{ day.date.getDate() }}</div>
+      </div>
+      }
+
+      <!-- Time slots -->
+      @for (slot of timeSlots; track slot.hour) {
+      <!-- Time label -->
+      <div class="time-label">{{ slot.displayTime }}</div>
+
+      <!-- Day columns -->
+      @for (day of weekDays; track day.date.getTime() + '-' + slot.hour) {
+      <div
+        class="time-slot"
+        [class.current-hour]="isCurrentHour(day.date, slot.hour)"
+      >
+        @for (event of getEventsForSlot(day.events, slot.hour); track event.id)
+        {
+        <div
+          class="event-block"
+          [style.background-color]="event.colour || '#4CAF50'"
+          [style.height.px]="calculateEventHeight(event)"
+          [title]="event.title"
+        >
+          <div class="event-time">
+            {{ event.startDateTime | date : "h:mm a" }}
+          </div>
+          <div class="event-title">{{ event.title }}</div>
+          <div class="event-user">{{ event.user }}</div>
+        </div>
+        }
+      </div>
+      } }
+    </div>
+  </div>
+</div>

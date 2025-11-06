@@ -1,1 +1,43 @@
-<p>year-view works!</p>
+<div class="year-view">
+  <h2>Year View - All Events</h2>
+  <div class="events-list">
+    @for (monthGroup of groupedEvents; track monthGroup.month) {
+    <div class="month-group">
+      <h3>{{ monthGroup.month }}</h3>
+      <div class="event-cards">
+        @for (evt of monthGroup.events; track evt.id) {
+        <div
+          class="event-card"
+          [style.border-left-color]="evt.colour || '#4CAF50'"
+        >
+          <div class="event-header">
+            <span class="event-title">{{ evt.title }}</span>
+            <span class="event-status" [ngClass]="'status-' + evt.status">
+              {{ evt.status }}
+            </span>
+          </div>
+          <div class="event-details">
+            <div class="event-time">
+              <strong>{{
+                evt.startDateTime | date : "MMM d, y h:mm a"
+              }}</strong>
+              → {{ evt.endDateTime | date : "h:mm a" }}
+            </div>
+            <div class="event-info">
+              <span>{{ evt.customer }}</span> • <span>{{ evt.project }}</span>
+            </div>
+            <div class="event-location">
+              📍 {{ evt.warehouse }} • 👤 {{ evt.user }}
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    } @empty {
+    <div class="empty-state">
+      <p>No events scheduled for this year.</p>
+    </div>
+    }
+  </div>
+</div>

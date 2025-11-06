@@ -1,0 +1,185 @@
+.day-view {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.day-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.event-count {
+  font-size: 14px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 6px 12px;
+  border-radius: 16px;
+}
+
+.day-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.timeline {
+  position: relative;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  min-height: 80px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.time-row.current-hour {
+  background: #fff9e6;
+}
+
+.time-label {
+  padding: 12px;
+  text-align: right;
+  border-right: 2px solid #e0e0e0;
+}
+
+.time-label .hour {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+}
+
+.time-content {
+  position: relative;
+  padding: 8px 16px;
+}
+
+.hour-line {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.events-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-height: 100px;
+}
+
+.event-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.event-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.event-time {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.event-status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.event-card-body h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.detail-row .label {
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.detail-row .value {
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 24px;
+  color: #999;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .time-row {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .time-label {
+    padding: 8px;
+  }
+
+  .time-label .hour {
+    font-size: 12px;
+  }
+
+  .event-card {
+    padding: 12px;
+  }
+
+  .event-card-body h3 {
+    font-size: 16px;
+  }
+
+  .detail-row {
+    font-size: 12px;
+  }
+}

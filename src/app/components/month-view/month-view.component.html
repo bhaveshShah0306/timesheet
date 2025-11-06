@@ -1,0 +1,44 @@
+<div class="month-view">
+  <div class="month-header">
+    <h2>{{ selectedDate | date : "MMMM yyyy" }}</h2>
+  </div>
+
+  <div class="calendar-grid">
+    <!-- Day headers -->
+    <div class="day-header">Sun</div>
+    <div class="day-header">Mon</div>
+    <div class="day-header">Tue</div>
+    <div class="day-header">Wed</div>
+    <div class="day-header">Thu</div>
+    <div class="day-header">Fri</div>
+    <div class="day-header">Sat</div>
+
+    <!-- Calendar days -->
+    @for (day of calendarDays; track day.date.getTime()) {
+    <div
+      class="calendar-day"
+      [class.other-month]="!day.isCurrentMonth"
+      [class.today]="isToday(day.date)"
+      [class.has-events]="day.events.length > 0"
+    >
+      <div class="day-number">{{ day.date.getDate() }}</div>
+      <div class="day-events">
+        @for (event of day.events.slice(0, 3); track event.id) {
+        <div
+          class="event-badge"
+          [style.background-color]="event.colour || '#4CAF50'"
+          [title]="event.title + ' - ' + event.user"
+        >
+          <span class="event-time">{{
+            event.startDateTime | date : "h:mm a"
+          }}</span>
+          <span class="event-text">{{ event.title }}</span>
+        </div>
+        } @if (day.events.length > 3) {
+        <div class="more-events">+{{ day.events.length - 3 }} more</div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>

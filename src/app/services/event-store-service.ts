@@ -1,4 +1,4 @@
-// services/event-store.service.ts
+// src/app/services/event-store.service.ts
 import { Injectable, signal, computed } from '@angular/core';
 import { TimeSheetEvent } from '../models/event.model';
 

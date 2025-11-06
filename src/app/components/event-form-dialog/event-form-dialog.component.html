@@ -1,1 +1,182 @@
-<p>event-form-dialog works!</p>
+<h2 mat-dialog-title>Create Time Sheet</h2>
+<mat-dialog-content>
+  <mat-tab-group>
+    <mat-tab label="Book Resource">
+      <form [formGroup]="eventForm" class="event-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Customer</mat-label>
+          <mat-select formControlName="customer" required>
+            <mat-option value="MasterCRM-P1">MasterCRM-P1</mat-option>
+            <mat-option value="MasterCRM-P2">MasterCRM-P2</mat-option>
+            <mat-option value="Customer A">Customer A</mat-option>
+            <mat-option value="Customer B">Customer B</mat-option>
+          </mat-select>
+          @if (eventForm.get('customer')?.invalid &&
+          eventForm.get('customer')?.touched) {
+          <mat-error>Customer is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Project</mat-label>
+          <mat-select formControlName="project" required>
+            <mat-option value="Project Alpha">Project Alpha</mat-option>
+            <mat-option value="Project Beta">Project Beta</mat-option>
+            <mat-option value="Migration">Migration</mat-option>
+          </mat-select>
+          @if (eventForm.get('project')?.invalid &&
+          eventForm.get('project')?.touched) {
+          <mat-error>Project is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Warehouse</mat-label>
+          <mat-select formControlName="warehouse" required>
+            <mat-option value="Sydney">Sydney</mat-option>
+            <mat-option value="Melbourne">Melbourne</mat-option>
+            <mat-option value="Perth">Perth</mat-option>
+            <mat-option value="Canberra">Canberra</mat-option>
+            <mat-option value="Bankstown">Bankstown</mat-option>
+          </mat-select>
+          @if (eventForm.get('warehouse')?.invalid &&
+          eventForm.get('warehouse')?.touched) {
+          <mat-error>Warehouse is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>User</mat-label>
+          <mat-select formControlName="user" required>
+            <mat-option value="Hasan Siddiqui">Hasan Siddiqui</mat-option>
+            <mat-option value="Basan Patil">Basan Patil</mat-option>
+            <mat-option value="John Smith">John Smith</mat-option>
+          </mat-select>
+          @if (eventForm.get('user')?.invalid && eventForm.get('user')?.touched)
+          {
+          <mat-error>User is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status" required>
+            <mat-option value="scheduled">Scheduled</mat-option>
+            <mat-option value="in-progress">In Progress</mat-option>
+            <mat-option value="completed">Completed</mat-option>
+            <mat-option value="cancelled">Cancelled</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="date-time-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="startPicker"
+              formControlName="startDate"
+              required
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="startPicker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+            @if (eventForm.get('startDate')?.invalid &&
+            eventForm.get('startDate')?.touched) {
+            <mat-error>Start date is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Start Time</mat-label>
+            <input matInput type="time" formControlName="startTime" required />
+            @if (eventForm.get('startTime')?.invalid &&
+            eventForm.get('startTime')?.touched) {
+            <mat-error>Start time is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="date-time-row">
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="endPicker"
+              formControlName="endDate"
+              required
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="endPicker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>End Time</mat-label>
+            <input matInput type="time" formControlName="endTime" required />
+          </mat-form-field>
+        </div>
+
+        <div class="target-row">
+          <mat-form-field appearance="outline">
+            <mat-label>OLA Target</mat-label>
+            <input matInput type="number" formControlName="olaTarget" min="0" />
+            <span matSuffix>min</span>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>SLA Target</mat-label>
+            <input matInput type="number" formControlName="slaTarget" min="0" />
+            <span matSuffix>min</span>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Vehicle</mat-label>
+          <mat-select formControlName="vehicle">
+            <mat-option value="">None</mat-option>
+            <mat-option value="Van 1">Van 1</mat-option>
+            <mat-option value="Van 2">Van 2</mat-option>
+            <mat-option value="Truck 1">Truck 1</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="color-picker">
+          <label>Event Color</label>
+          <input type="color" formControlName="colour" class="color-input" />
+        </div>
+      </form>
+    </mat-tab>
+
+    <mat-tab label="Associated Orders">
+      <div class="tab-content">
+        <p>Associated orders functionality will be implemented here.</p>
+        <p>This tab would display orders linked to this timesheet event.</p>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Documents">
+      <div class="tab-content">
+        <p>Document management functionality will be implemented here.</p>
+        <p>
+          This tab would allow attaching and viewing documents related to this
+          event.
+        </p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="!eventForm.valid"
+  >
+    Submit
+  </button>
+</mat-dialog-actions>
