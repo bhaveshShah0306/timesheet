@@ -25,6 +25,7 @@ export class WeekViewComponent {
         : i === 12
         ? '12 PM'
         : `${i - 12} PM`,
+    events: [],
   }));
 
   get weekStart(): Date {

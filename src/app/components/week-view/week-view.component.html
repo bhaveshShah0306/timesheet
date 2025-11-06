@@ -22,7 +22,7 @@
       <div class="time-label">{{ slot.displayTime }}</div>
 
       <!-- Day columns -->
-      @for (day of weekDays; track day.date.getTime() + '-' + slot.hour) {
+      @for (day of weekDays; track day.date.getTime() + $index) {
       <div
         class="time-slot"
         [class.current-hour]="isCurrentHour(day.date, slot.hour)"
