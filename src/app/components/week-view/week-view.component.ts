@@ -2,11 +2,12 @@ import { Component, Input } from '@angular/core';
 import { TimeSheetEvent } from '../../models/event.model';
 import { WeekDay } from '../../models/weekday.model';
 import { TimeSlot } from '../../models/timeslot.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-week-view',
   standalone: true,
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './week-view.component.html',
   styleUrl: './week-view.component.css',
 })

@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { TimeSheetEvent } from '../../models/event.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-year-view',
   standalone: true,
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './year-view.component.html',
   styleUrl: './year-view.component.css',
 })

@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { TimeSheetEvent } from '../../models/event.model';
 import { CalendarDay } from '../../models/calendarday.model';
-import { DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-month-view',
   standalone: true,
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './month-view.component.html',
   styleUrl: './month-view.component.css',
 })
@@ -16,7 +16,7 @@ export class MonthViewComponent {
 
   get calendarDays(): CalendarDay[] {
     const year = this.selectedDate.getFullYear();
-    const month = this.selectedDate.getMonth();
+    const month = this.selectedDate.getDate();
 
     // First day of the month
     const firstDay = new Date(year, month, 1);
